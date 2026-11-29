@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!app.py
+!movies.py
+!templates/
+!templates/**
