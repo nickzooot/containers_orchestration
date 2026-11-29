@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кино-рулетка</title>
+  <style>
+    :root { color-scheme: dark; --paper: #f8edcf; --ink: #211e1b; --line: #4f4940; --coral: #ff967d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--paper); background: #201f1c; font: 1rem/1.5 "Source Sans 3", system-ui, sans-serif; }
+    main { width: min(64rem, 100%); padding: 3rem clamp(1rem, 5vw, 4rem); margin: auto; }
+    h1, h2, h3 { line-height: 1.08; margin: 0; }
+    h1, .movie { font-family: "PT Serif", Georgia, serif; }
+    h1 { font-size: clamp(2.6rem, 8vw, 5.4rem); letter-spacing: -.055em; margin-bottom: 2rem; }
+    h2 { font-size: 1.55rem; margin-bottom: 1rem; }
+    .ticket { background: var(--paper); color: var(--ink); border-radius: .55rem; }
+    .ticket form, .result, .add { padding: clamp(1rem, 3vw, 1.8rem); }
+    .ticket form { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; }
+    label { display: grid; gap: .35rem; font-weight: 600; }
+    input, select, button { font: inherit; min-height: 2.85rem; border-radius: .3rem; padding: .55rem .85rem; }
+    input, select { max-width: 100%; min-width: 0; background: #292824; border: 1px solid #777065; color: var(--paper); }
+    select { background: #fff8e8; color: var(--ink); border-color: #8d8471; min-width: 13rem; }
+    button { font-weight: 700; cursor: pointer; background: var(--coral); color: #2b1e19; border: 1px solid #813f31; }
+    button:hover { background: #ffb09d; }
+    :focus-visible { outline: 3px solid #488ce9; outline-offset: 3px; }
+    .result { border-top: 2px dashed #9c9078; }
+    .movie { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.12; overflow-wrap: anywhere; }
+    .metadata { margin: .5rem 0 0; }
+    .add { margin-top: 1.5rem; border: 1px solid var(--line); border-radius: .55rem; }
+    .inputs { display: grid; grid-template-columns: 2fr 6.5rem 1.1fr; gap: .8rem; margin-bottom: 1rem; }
+    details { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+    summary { cursor: pointer; padding: .9rem 0; font-size: 1.1rem; font-weight: 600; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; border-top: 1px solid var(--line); padding: .6rem 0; overflow-wrap: anywhere; }
+    li small { color: #d3cbb9; }
+    .message { color: #f8ceac; margin: 0 0 1rem; }
+    @media (max-width: 40rem) {
+      .inputs { grid-template-columns: 1fr 1fr; }
+      .inputs label:first-child { grid-column: 1 / -1; }
+      .ticket form > * { width: 100%; }
+      main { padding-top: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Кино-рулетка</h1>
+  {% if error %}<p class="message" role="alert">{{ error }}</p>{% endif %}
+  {% if request.args.get('added') == '1' %}<p class="message" role="status">Фильм добавлен в общий каталог.</p>{% endif %}
+  <section class="ticket" aria-label="Выбор фильма">
+    <form action="{{ url_for('draw') }}" method="get">
+      <label>Жанр
+        <select name="genre">
+          <option value="">Любой жанр</option>
+          {% for item in genres %}<option value="{{ item }}"{% if genre == item %} selected{% endif %}>{{ item }}</option>{% endfor %}
+        </select>
+      </label>
+      {% if pick %}<input type="hidden" name="previous" value="{{ pick.year }}:{{ pick.title }}">{% endif %}
+      <button type="submit">{{ 'Другой фильм' if pick else 'Что смотрим?' }}</button>
+    </form>
+    {% if pick %}
+    <div class="result">
+      <h2 class="movie" id="draw-title">{{ pick.title }}</h2>
+      <p class="metadata">{{ pick.year }} · {{ pick.genre }}</p>
+    </div>
+    {% endif %}
+  </section>
+  <section class="add">
+    <h2>Добавить свой фильм</h2>
+    <form action="{{ url_for('add_movie') }}" method="post">
+      <div class="inputs">
+        <label>Название<input name="title" maxlength="160" value="{{ request.form.get('title', '') }}" required></label>
+        <label>Год<input name="year" type="number" min="1888" max="{{ current_year }}" value="{{ request.form.get('year', '') }}" required></label>
+        <label>Жанр<input name="genre" maxlength="60" list="genres" value="{{ request.form.get('genre', '') }}" required></label>
+        <datalist id="genres">{% for item in genres %}<option value="{{ item }}"></option>{% endfor %}</datalist>
+      </div>
+      <button type="submit">Добавить в каталог</button>
+    </form>
+  </section>
+  <details>
+    <summary>Каталог фильмов · {{ catalog|length }}</summary>
+    <ul>
+      {% for film in catalog %}
+      <li><span>{{ film.title }}</span><small>{{ film.year }} · {{ film.genre }}</small></li>
+      {% endfor %}
+    </ul>
+  </details>
+</main>
+</body>
+</html>
