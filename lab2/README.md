@@ -7,7 +7,6 @@
 Требуются Docker и Docker Compose. Выполните в каталоге `lab2`:
 
 ```bash
-cp .env.example .env
 cp db/.env.example db/.env
 cp init/.env.example init/.env
 docker compose up -d --build
