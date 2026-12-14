@@ -1,0 +1,6 @@
+Browser: Chromium 160.0.8195.19
+URL: http://127.0.0.1:8084/draw?genre=%D0%A4%D0%B0%D0%BD%D1%82%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0
+HTTP status: 200
+PASS: genre selector and draw button
+Selected movie: Проект «Конец света»
+Screenshot: 03-app.png

@@ -1,0 +1,114 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cinema
+  namespace: lab4
+  labels:
+    app.kubernetes.io/name: cinema
+    app.kubernetes.io/part-of: cinema
+    app.kubernetes.io/component: web
+    lab: lab4
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cinema
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cinema
+        app.kubernetes.io/part-of: cinema
+        app.kubernetes.io/component: web
+        lab: lab4
+    spec:
+      initContainers:
+        - name: migrate
+          image: postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          command: [sh, /init/migrate.sh]
+          env:
+            - name: PGHOST
+              valueFrom:
+                configMapKeyRef: {name: cinema-config, key: DB_HOST}
+            - name: PGPORT
+              valueFrom:
+                configMapKeyRef: {name: cinema-config, key: DB_PORT}
+            - name: PGDATABASE
+              valueFrom:
+                configMapKeyRef: {name: cinema-config, key: DB_NAME}
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef: {name: cinema-secret, key: admin-user}
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef: {name: cinema-secret, key: admin-password}
+            - name: INIT_APP_USER
+              valueFrom:
+                secretKeyRef: {name: cinema-secret, key: app-user}
+            - name: INIT_APP_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: cinema-secret, key: app-password}
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          volumeMounts:
+            - name: init-scripts
+              mountPath: /init
+              readOnly: true
+      containers:
+        - name: cinema
+          image: lab4-cinema:1.0.0
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: cinema-config
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef: {name: cinema-secret, key: app-user}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: cinema-secret, key: app-password}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+      volumes:
+        - name: init-scripts
+          configMap:
+            name: cinema-init

@@ -1,0 +1,41 @@
+$ minikube version
+minikube version: v1.39.0
+commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10
+
+$ minikube -p lab4 status
+lab4
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+$ kubectl --context lab4 get nodes
+NAME   STATUS   ROLES           AGE     VERSION
+lab4   Ready    control-plane   4m34s   v1.37.0
+
+$ kubectl --context lab4 -n lab4 get deployments,pods,services,pvc,configmaps,secrets
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cinema     1/1     1            1           3m34s
+deployment.apps/postgres   1/1     1            1           3m34s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/cinema-5b9f7b4c5b-j297c     1/1     Running   0          48s
+pod/postgres-576548dfbd-mb8rf   1/1     Running   0          54s
+
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/cinema     NodePort    10.98.73.31      <none>        80:30559/TCP   3m34s
+service/postgres   ClusterIP   10.110.179.232   <none>        5432/TCP       3m34s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data   Bound    pvc-fccfb656-44ba-4974-87ae-e9759e3f0f39   1Gi        RWO            standard       <unset>                 3m34s
+
+NAME                               DATA   AGE
+configmap/cinema-config            5      3m34s
+configmap/cinema-init-5m86fhf548   2      3m34s
+configmap/kube-root-ca.crt         1      3m34s
+
+NAME                   TYPE     DATA   AGE
+secret/cinema-secret   Opaque   4      3m34s
+

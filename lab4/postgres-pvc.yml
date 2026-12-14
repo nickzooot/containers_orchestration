@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  namespace: lab4
+  labels:
+    app.kubernetes.io/part-of: cinema
+    app.kubernetes.io/component: database
+    lab: lab4
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

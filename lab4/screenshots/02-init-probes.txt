@@ -1,0 +1,151 @@
+$ kubectl --context lab4 -n lab4 describe pod -l app.kubernetes.io/name=cinema
+Name:             cinema-5b9f7b4c5b-j297c
+Namespace:        lab4
+Priority:         0
+Service Account:  default
+Node:             lab4/192.168.49.2
+Start Time:       Mon, 14 Dec 2026 14:09:08 +0300
+Labels:           app.kubernetes.io/component=web
+                  app.kubernetes.io/name=cinema
+                  app.kubernetes.io/part-of=cinema
+                  lab=lab4
+                  pod-template-hash=5b9f7b4c5b
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-12-14T14:09:08+03:00
+Status:           Running
+IP:               10.244.0.6
+IPs:
+  IP:           10.244.0.6
+Controlled By:  ReplicaSet/cinema-5b9f7b4c5b
+Init Containers:
+  migrate:
+    Container ID:  containerd://6532c5be6687239e512eedc3a26c29d144ac03cf3fadc9d5e48f768074f02603
+    Image:         postgres:16-alpine
+    Image ID:      docker.io/library/postgres@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      /init/migrate.sh
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Mon, 14 Dec 2026 14:09:09 +0300
+      Finished:     Mon, 14 Dec 2026 14:09:09 +0300
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     250m
+      memory:  128Mi
+    Requests:
+      cpu:     50m
+      memory:  32Mi
+    Environment:
+      PGHOST:             <set to the key 'DB_HOST' of config map 'cinema-config'>     Optional: false
+      PGPORT:             <set to the key 'DB_PORT' of config map 'cinema-config'>     Optional: false
+      PGDATABASE:         <set to the key 'DB_NAME' of config map 'cinema-config'>     Optional: false
+      PGUSER:             <set to the key 'admin-user' in secret 'cinema-secret'>      Optional: false
+      PGPASSWORD:         <set to the key 'admin-password' in secret 'cinema-secret'>  Optional: false
+      INIT_APP_USER:      <set to the key 'app-user' in secret 'cinema-secret'>        Optional: false
+      INIT_APP_PASSWORD:  <set to the key 'app-password' in secret 'cinema-secret'>    Optional: false
+    Mounts:
+      /init from init-scripts (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-62r4c (ro)
+Containers:
+  cinema:
+    Container ID:   containerd://f5e2d4808d8f1eed678d5849e92ed09cbd8c26f364c268585decf1ffb261ba12
+    Image:          lab4-cinema:1.0.0
+    Image ID:       sha256:f250883bb5399243ad2e216e065e441612c7a23d2a1788ea05056feffc1b52b8
+    Port:           8000/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Mon, 14 Dec 2026 14:09:09 +0300
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  256Mi
+    Requests:
+      cpu:      100m
+      memory:   64Mi
+    Liveness:   tcp-socket :http delay=0s timeout=3s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:http/health delay=0s timeout=5s period=5s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/health delay=0s timeout=5s period=2s successThreshold=1 failureThreshold=30
+    Environment Variables from:
+      cinema-config  ConfigMap  Optional: false
+    Environment:
+      DB_USER:      <set to the key 'app-user' in secret 'cinema-secret'>      Optional: false
+      DB_PASSWORD:  <set to the key 'app-password' in secret 'cinema-secret'>  Optional: false
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-62r4c (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  init-scripts:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      cinema-init-5m86fhf548
+    Optional:  false
+  kube-api-access-62r4c:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age   From               Message
+  ----     ------     ----  ----               -------
+  Normal   Scheduled  48s   default-scheduler  Successfully assigned lab4/cinema-5b9f7b4c5b-j297c to lab4
+  Normal   Pulled     48s   kubelet            spec.initContainers{migrate}: Container image "postgres:16-alpine" already present on machine and can be accessed by the pod
+  Normal   Created    48s   kubelet            spec.initContainers{migrate}: Container created
+  Normal   Started    47s   kubelet            spec.initContainers{migrate}: Container started
+  Normal   Pulled     47s   kubelet            spec.containers{cinema}: Container image "lab4-cinema:1.0.0" already present on machine and can be accessed by the pod
+  Normal   Created    47s   kubelet            spec.containers{cinema}: Container created
+  Normal   Started    47s   kubelet            spec.containers{cinema}: Container started
+  Warning  Unhealthy  46s   kubelet            spec.containers{cinema}: Startup probe failed: Get "http://10.244.0.6:8000/health": dial tcp 10.244.0.6:8000: connect: connection refused
+
+$ kubectl --context lab4 -n lab4 logs deployment/cinema -c migrate
+postgres:5432 - accepting connections
+ALTER ROLE
+psql:/init/001_schema.sql:12: NOTICE:  relation "movies" already exists, skipping
+CREATE TABLE
+psql:/init/001_schema.sql:13: NOTICE:  relation "movies_title_year_idx" already exists, skipping
+CREATE INDEX
+GRANT
+GRANT
+GRANT
+GRANT
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+
+$ kubectl --context lab4 -n lab4 exec deployment/postgres -- sh -c psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) AS movies_after_restart FROM movies; SELECT rolname, rolsuper, rolcreatedb FROM pg_roles WHERE rolname = 'cinema_app';"
+ movies_after_restart 
+----------------------
+                   15
+(1 row)
+
+  rolname   | rolsuper | rolcreatedb 
+------------+----------+-------------
+ cinema_app | f        | f
+(1 row)
+
+

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab4
+  labels:
+    app.kubernetes.io/part-of: cinema
+    lab: lab4

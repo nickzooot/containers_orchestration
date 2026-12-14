@@ -1,0 +1,9 @@
+**
+!lab4/
+!lab4/Dockerfile
+!lab2/
+!lab2/requirements.txt
+!lab2/app.py
+!lab2/movies.py
+!lab2/templates/
+!lab2/templates/index.html

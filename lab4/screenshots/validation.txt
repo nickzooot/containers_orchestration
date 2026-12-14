@@ -1,0 +1,72 @@
+$ kubectl --context lab4 -n lab4 apply --dry-run=server -k /home/containers_orchestration/lab4
+namespace/lab4 unchanged (server dry run)
+configmap/cinema-config unchanged (server dry run)
+configmap/cinema-init-5m86fhf548 unchanged (server dry run)
+secret/cinema-secret configured (server dry run)
+service/cinema unchanged (server dry run)
+service/postgres unchanged (server dry run)
+persistentvolumeclaim/postgres-data unchanged (server dry run)
+deployment.apps/cinema unchanged (server dry run)
+deployment.apps/postgres unchanged (server dry run)
+$ kubectl --context lab4 -n lab4 rollout status deployment/postgres --timeout=240s
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+$ kubectl --context lab4 -n lab4 rollout status deployment/cinema --timeout=240s
+Waiting for deployment "cinema" rollout to finish: 0 of 1 updated replicas are available...
+deployment "cinema" successfully rolled out
+PASS: migration init container exited with code 0
+PASS: postgres-data PVC is Bound
+PASS: health, catalog, random selection, genre filter, saved movie
+PASS: movie insertion and duplicate rejection (HTTP 409)
+MOVIE_TITLE=Lab4-7699224f5b8e471e82baa4434cba74e7
+$ kubectl --context lab4 -n lab4 scale deployment/postgres --replicas=0
+deployment.apps/postgres scaled
+$ kubectl --context lab4 -n lab4 wait --for=delete pod -l app.kubernetes.io/name=postgres --timeout=120s
+pod/postgres-576548dfbd-tp9fn condition met
+$ kubectl --context lab4 -n lab4 wait --for=condition=Ready=false pod -l app.kubernetes.io/name=cinema --timeout=90s
+pod/cinema-b74f74f9-wg5bn condition met
+PASS: database outage removes ready endpoints without restarting the web container
+$ kubectl --context lab4 -n lab4 scale deployment/postgres --replicas=1
+deployment.apps/postgres scaled
+$ kubectl --context lab4 -n lab4 rollout status deployment/postgres --timeout=240s
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+$ kubectl --context lab4 -n lab4 wait --for=condition=Ready pod -l app.kubernetes.io/name=cinema --timeout=120s
+pod/cinema-b74f74f9-wg5bn condition met
+PASS: health, catalog, random selection, genre filter, saved movie
+MOVIE_TITLE=Lab4-7699224f5b8e471e82baa4434cba74e7
+PASS: movie survives PostgreSQL Pod replacement on the same PVC
+$ kubectl --context lab4 -n lab4 rollout restart deployment/cinema
+deployment.apps/cinema restarted
+$ kubectl --context lab4 -n lab4 rollout status deployment/cinema --timeout=240s
+Waiting for deployment "cinema" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "cinema" rollout to finish: 1 old replicas are pending termination...
+deployment "cinema" successfully rolled out
+PASS: health, catalog, random selection, genre filter, saved movie
+MOVIE_TITLE=Lab4-7699224f5b8e471e82baa4434cba74e7
+PASS: migration can run again and preserves existing movies
+$ kubectl --context lab4 -n lab4 get deployments,pods,services,pvc,configmaps,secrets
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cinema     1/1     1            1           2m51s
+deployment.apps/postgres   1/1     1            1           2m51s
+
+NAME                            READY   STATUS        RESTARTS   AGE
+pod/cinema-5b9f7b4c5b-j297c     1/1     Running       0          5s
+pod/cinema-b74f74f9-wg5bn       1/1     Terminating   0          2m51s
+pod/postgres-576548dfbd-mb8rf   1/1     Running       0          11s
+
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/cinema     NodePort    10.98.73.31      <none>        80:30559/TCP   2m51s
+service/postgres   ClusterIP   10.110.179.232   <none>        5432/TCP       2m51s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data   Bound    pvc-fccfb656-44ba-4974-87ae-e9759e3f0f39   1Gi        RWO            standard       <unset>                 2m51s
+
+NAME                               DATA   AGE
+configmap/cinema-config            5      2m51s
+configmap/cinema-init-5m86fhf548   2      2m51s
+configmap/kube-root-ca.crt         1      2m51s
+
+NAME                   TYPE     DATA   AGE
+secret/cinema-secret   Opaque   4      2m51s
+ALL CHECKS PASSED

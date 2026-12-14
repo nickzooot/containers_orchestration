@@ -1,0 +1,132 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 758B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.15-slim-bookworm
+#2 DONE 12.8s
+
+#3 [internal] load build context
+#3 transferring context: 9.69kB done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.13.15-slim-bookworm@sha256:2325bb286ec344af3e5898cc224b5844e2707ac6e26b1632516fd3edc84a5e26
+#4 resolve docker.io/library/python:3.13.15-slim-bookworm@sha256:2325bb286ec344af3e5898cc224b5844e2707ac6e26b1632516fd3edc84a5e26 0.0s done
+#4 sha256:2325bb286ec344af3e5898cc224b5844e2707ac6e26b1632516fd3edc84a5e26 6.55kB / 6.55kB done
+#4 sha256:3e2de9c40ca4e3d73240059f9d48baff27908f10293e985a2f382a0378e6df4a 1.75kB / 1.75kB done
+#4 sha256:915835de46a63f9598442159437904042f1c69a9b41c4965fba1db9ceab66578 5.53kB / 5.53kB done
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 0B / 28.24MB 0.1s
+#4 sha256:43dcef5051b0d747db428c3890841803fca6b253a38f1f66774f964ee0dbaa33 0B / 3.53MB 0.1s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 0B / 12.59MB 0.1s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 0B / 28.24MB 5.2s
+#4 sha256:43dcef5051b0d747db428c3890841803fca6b253a38f1f66774f964ee0dbaa33 0B / 3.53MB 5.2s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 0B / 12.59MB 5.2s
+#4 sha256:43dcef5051b0d747db428c3890841803fca6b253a38f1f66774f964ee0dbaa33 1.05MB / 3.53MB 9.8s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 1.05MB / 28.24MB 10.3s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 1.05MB / 12.59MB 10.3s
+#4 sha256:43dcef5051b0d747db428c3890841803fca6b253a38f1f66774f964ee0dbaa33 2.10MB / 3.53MB 14.4s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 2.10MB / 28.24MB 15.4s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 1.05MB / 12.59MB 15.4s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 2.10MB / 12.59MB 16.1s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 4.19MB / 28.24MB 17.1s
+#4 sha256:43dcef5051b0d747db428c3890841803fca6b253a38f1f66774f964ee0dbaa33 3.15MB / 3.53MB 17.1s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 6.29MB / 28.24MB 18.6s
+#4 sha256:43dcef5051b0d747db428c3890841803fca6b253a38f1f66774f964ee0dbaa33 3.53MB / 3.53MB 18.7s done
+#4 sha256:5483d2d2a330470f65f1ca5e1c6a9d4167051e32057624e31e13a9ec6392f42b 0B / 250B 18.7s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 8.39MB / 28.24MB 19.1s
+#4 sha256:5483d2d2a330470f65f1ca5e1c6a9d4167051e32057624e31e13a9ec6392f42b 250B / 250B 19.5s done
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 10.49MB / 28.24MB 19.8s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 3.15MB / 12.59MB 19.9s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 12.58MB / 28.24MB 21.2s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 4.19MB / 12.59MB 22.3s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 14.68MB / 28.24MB 22.6s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 16.78MB / 28.24MB 24.8s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 5.24MB / 12.59MB 24.9s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 19.92MB / 28.24MB 25.8s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 6.29MB / 12.59MB 25.8s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 22.02MB / 28.24MB 27.0s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 24.12MB / 28.24MB 28.2s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 7.34MB / 12.59MB 28.2s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 26.21MB / 28.24MB 30.2s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 8.39MB / 12.59MB 30.2s
+#4 sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 28.24MB / 28.24MB 31.4s done
+#4 extracting sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 9.44MB / 12.59MB 31.9s
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 10.49MB / 12.59MB 33.6s
+#4 extracting sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150 2.4s done
+#4 extracting sha256:43dcef5051b0d747db428c3890841803fca6b253a38f1f66774f964ee0dbaa33
+#4 extracting sha256:43dcef5051b0d747db428c3890841803fca6b253a38f1f66774f964ee0dbaa33 0.2s done
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 11.53MB / 12.59MB 35.6s
+#4 extracting sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35
+#4 sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 12.59MB / 12.59MB 38.4s done
+#4 extracting sha256:2e57034c052c6d059f36df62c9e6f4ee3630bb3a653a5f9e4a196159d53abb35 2.2s done
+#4 extracting sha256:5483d2d2a330470f65f1ca5e1c6a9d4167051e32057624e31e13a9ec6392f42b
+#4 extracting sha256:5483d2d2a330470f65f1ca5e1c6a9d4167051e32057624e31e13a9ec6392f42b done
+#4 DONE 40.9s
+
+#5 [2/7] WORKDIR /app
+#5 DONE 0.2s
+
+#6 [3/7] RUN groupadd --gid 10001 cinema     && useradd --uid 10001 --gid cinema --no-create-home cinema
+#6 DONE 3.4s
+
+#7 [4/7] COPY lab2/requirements.txt ./
+#7 DONE 0.0s
+
+#8 [5/7] RUN python -m pip install --no-cache-dir -r requirements.txt
+#8 10.79 Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+#8 14.08   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#8 15.78 Collecting filelock==3.20.3 (from -r requirements.txt (line 2))
+#8 16.41   Downloading filelock-3.20.3-py3-none-any.whl.metadata (2.1 kB)
+#8 17.75 Collecting waitress==3.0.2 (from -r requirements.txt (line 3))
+#8 18.15   Downloading waitress-3.0.2-py3-none-any.whl.metadata (5.8 kB)
+#8 19.12 Collecting psycopg==3.2.10 (from psycopg[binary]==3.2.10->-r requirements.txt (line 4))
+#8 19.71   Downloading psycopg-3.2.10-py3-none-any.whl.metadata (4.6 kB)
+#8 20.40 Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 21.20   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#8 22.89 Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 23.38   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 24.01 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 24.76   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 25.72 Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 26.55   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 29.58 Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 29.93   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 31.46 Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 31.67   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#8 36.18 Collecting psycopg-binary==3.2.10 (from psycopg[binary]==3.2.10->-r requirements.txt (line 4))
+#8 36.73   Downloading psycopg_binary-3.2.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.0 kB)
+#8 37.29 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#8 41.66 Downloading filelock-3.20.3-py3-none-any.whl (16 kB)
+#8 42.13 Downloading waitress-3.0.2-py3-none-any.whl (56 kB)
+#8 43.17 Downloading psycopg-3.2.10-py3-none-any.whl (206 kB)
+#8 46.48 Downloading psycopg_binary-3.2.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#8 63.91    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 281.0 kB/s  0:00:17
+#8 64.37 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#8 64.81 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 65.30 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 66.13 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 66.85 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+#8 67.32 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#8 68.06 Installing collected packages: waitress, psycopg-binary, psycopg, markupsafe, itsdangerous, filelock, click, blinker, werkzeug, jinja2, Flask
+#8 70.53 
+#8 70.53 Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 filelock-3.20.3 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 psycopg-3.2.10 psycopg-binary-3.2.10 waitress-3.0.2 werkzeug-3.1.9
+#8 70.53 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 70.54 
+#8 70.54 [notice] A new release of pip is available: 26.2.1 -> 26.3.1
+#8 70.54 [notice] To update, run: pip install --upgrade pip
+#8 DONE 71.3s
+
+#9 [6/7] COPY lab2/app.py lab2/movies.py ./
+#9 DONE 0.2s
+
+#10 [7/7] COPY lab2/templates/ templates/
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.4s done
+#11 writing image sha256:f250883bb5399243ad2e216e065e441612c7a23d2a1788ea05056feffc1b52b8 done
+#11 naming to docker.io/library/lab4-cinema:1.0.0 done
+#11 DONE 0.4s

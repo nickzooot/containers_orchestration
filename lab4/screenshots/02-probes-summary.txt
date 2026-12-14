@@ -1,0 +1,35 @@
+$ kubectl --context lab4 -n lab4 describe pod -l app.kubernetes.io/name=cinema
+(excerpts; full output in 02-init-probes.txt)
+
+Name:             cinema-5b9f7b4c5b-j297c
+Namespace:        lab4
+Init Containers:
+  migrate:
+    Image:         postgres:16-alpine
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+    Ready:          True
+    Restart Count:  0
+Containers:
+  cinema:
+    Image:          lab4-cinema:1.0.0
+    State:          Running
+    Ready:          True
+    Restart Count:  0
+    Liveness:   tcp-socket :http delay=0s timeout=3s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:http/health delay=0s timeout=5s period=5s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/health delay=0s timeout=5s period=2s successThreshold=1 failureThreshold=30
+
+$ kubectl --context lab4 -n lab4 exec deployment/postgres -- sh -c psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) AS movies_after_restart FROM movies; SELECT rolname, rolsuper, rolcreatedb FROM pg_roles WHERE rolname = 'cinema_app';"
+ movies_after_restart 
+----------------------
+                   15
+(1 row)
+
+  rolname   | rolsuper | rolcreatedb 
+------------+----------+-------------
+ cinema_app | f        | f
+(1 row)
+
+
