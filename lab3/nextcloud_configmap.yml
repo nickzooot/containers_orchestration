@@ -6,6 +6,7 @@ metadata:
   labels:
     app: nextcloud
 data:
+  POSTGRES_DB: "nextcloud"
   NEXTCLOUD_UPDATE: "1"
   # Сохранена из задания; официальный образ Nextcloud её не использует.
   ALLOW_EMPTY_PASSWORD: "no"
