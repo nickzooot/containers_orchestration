@@ -3,11 +3,15 @@ kind: Kustomization
 namespace: lab4
 resources:
   - namespace.yml
-  - configmap.yml
-  - secret.yml
+  - postgres-config.yml
+  - postgres-secret.yml
   - postgres-pvc.yml
   - postgres-service.yml
   - postgres-deployment.yml
+  - migrate-config.yml
+  - migrate-secret.yml
+  - cinema-web-config.yml
+  - cinema-web-secret.yml
   - cinema-service.yml
   - cinema-deployment.yml
 configMapGenerator:
