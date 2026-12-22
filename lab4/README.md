@@ -11,7 +11,7 @@
 | Минимум два Deployment | `cinema-deployment.yml`, `postgres-deployment.yml` |
 | Собственный образ | `lab4-cinema:1.0.0`, сборка из `Dockerfile` с исходниками ЛР 2 |
 | Контейнер и init-контейнер в одном Deployment | `cinema` + `migrate` |
-| Volume | PVC `postgres-data` на 1 ГиБ и ConfigMap `cinema-init` со скриптами в `/init` |
+| Volume | PVC `postgres-data` на 1 GiB; ConfigMap с SQL и скриптом смонтирован в `/init` |
 | ConfigMap и Secret | У каждого контейнера своя пара ресурсов, подключённая через `envFrom` |
 | Service | ClusterIP `postgres:5432`, NodePort `cinema:80` → порт контейнера 8000 |
 | Liveness / Readiness | У обоих Deployment; дополнительно Startup |
@@ -91,17 +91,7 @@ kubectl --context lab4 -n lab4 wait --for=condition=Ready pod -l app.kubernetes.
 
 Обновить страницу: добавленный фильм должен остаться в каталоге. Самопроверочные скрипты для запуска приложения не требуются. Файлы `init/migrate.sh` и `init/001_schema.sql` нужны при запуске: Kubernetes автоматически подключает их к init-контейнеру через ConfigMap.
 
-## Проверка настроек
-
-Собрали манифесты командой `kubectl kustomize lab4` и сравнили переменные до и после перехода на `envFrom`. У приложения и миграции осталось по 7 переменных, у PostgreSQL — 4. Все имена и значения совпали. В окружении приложения нет пароля администратора.
-
-В PowerShell можно посмотреть, откуда каждый контейнер берёт настройки, без вывода паролей.
-
-```powershell
-kubectl kustomize lab4 | Select-String 'envFrom:' -Context 0,4
-```
-
-## Первый запуск в Minikube
+## Результаты проверки
 
 Скриншоты и логи ниже сделаны до разделения настроек. На них ещё видны общие `cinema-config` и `cinema-secret`.
 
