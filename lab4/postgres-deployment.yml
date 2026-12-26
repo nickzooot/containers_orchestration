@@ -30,24 +30,9 @@ spec:
           ports:
             - name: postgres
               containerPort: 5432
-          env:
-            - name: POSTGRES_DB
-              valueFrom:
-                configMapKeyRef:
-                  name: cinema-config
-                  key: DB_NAME
-            - name: POSTGRES_USER
-              valueFrom:
-                secretKeyRef:
-                  name: cinema-secret
-                  key: admin-user
-            - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: cinema-secret
-                  key: admin-password
-            - name: PGDATA
-              value: /var/lib/postgresql/data/pgdata
+          envFrom:
+            - configMapRef: {name: postgres-config}
+            - secretRef: {name: postgres-secret}
           resources:
             requests:
               cpu: 100m

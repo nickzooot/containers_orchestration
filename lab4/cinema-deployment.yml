@@ -26,28 +26,9 @@ spec:
           image: postgres:16-alpine
           imagePullPolicy: IfNotPresent
           command: [sh, /init/migrate.sh]
-          env:
-            - name: PGHOST
-              valueFrom:
-                configMapKeyRef: {name: cinema-config, key: DB_HOST}
-            - name: PGPORT
-              valueFrom:
-                configMapKeyRef: {name: cinema-config, key: DB_PORT}
-            - name: PGDATABASE
-              valueFrom:
-                configMapKeyRef: {name: cinema-config, key: DB_NAME}
-            - name: PGUSER
-              valueFrom:
-                secretKeyRef: {name: cinema-secret, key: admin-user}
-            - name: PGPASSWORD
-              valueFrom:
-                secretKeyRef: {name: cinema-secret, key: admin-password}
-            - name: INIT_APP_USER
-              valueFrom:
-                secretKeyRef: {name: cinema-secret, key: app-user}
-            - name: INIT_APP_PASSWORD
-              valueFrom:
-                secretKeyRef: {name: cinema-secret, key: app-password}
+          envFrom:
+            - configMapRef: {name: migrate-config}
+            - secretRef: {name: migrate-secret}
           resources:
             requests:
               cpu: 50m
@@ -67,15 +48,8 @@ spec:
             - name: http
               containerPort: 8000
           envFrom:
-            - configMapRef:
-                name: cinema-config
-          env:
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef: {name: cinema-secret, key: app-user}
-            - name: DB_PASSWORD
-              valueFrom:
-                secretKeyRef: {name: cinema-secret, key: app-password}
+            - configMapRef: {name: cinema-web-config}
+            - secretRef: {name: cinema-web-secret}
           securityContext:
             runAsNonRoot: true
             runAsUser: 10001
